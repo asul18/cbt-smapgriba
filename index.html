@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>CBT Pro SMAPGRIBA — — Sistem Ujian Berbasis Komputer</title>
+  <title>CBT SMAPGRIBA — — Sistem Ujian Berbasis Komputer</title>
   <!-- Google Fonts & FontAwesome Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -836,7 +836,7 @@
       body.printing-custom-area .card { border: none !important; padding: 0 !important; }
     }
 
-    /* ================= CBT PRO SMAPGRIBA: DARK MODE, THEME, SPLIT LOGIN, SVG MATCHING, PRINT HUB, MOBILE TOPBAR ================= */
+    /* ================= CBT SMAPGRIBA: DARK MODE, THEME, SPLIT LOGIN, SVG MATCHING, PRINT HUB, MOBILE TOPBAR ================= */
     body.dark-mode {
       --bg-body: #0f172a;
       --bg-card: #1e293b;
@@ -1040,16 +1040,16 @@
             <text x="233" y="132" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold" font-family="sans-serif">CBT</text>
             <rect x="112" y="184" width="96" height="10" rx="5" fill="#ffffff" fill-opacity="0.8"/>
           </svg>
-          <div style="font-size:22px; font-weight:800; letter-spacing:0.3px;">CBT Pro SMAPGRIBA</div>
+          <div style="font-size:22px; font-weight:800; letter-spacing:0.3px;">CBT SMAPGRIBA</div>
           <div style="font-size:13px; opacity:0.9; margin-top:6px; max-width:300px; margin-inline:auto; line-height:1.5;">
-            Platform Asesmen Berbasis Komputer Modern, Aman, &amp; Terintegrasi untuk SD, SMP, SMA, dan SMK.
+            Platform Asesmen Berbasis Komputer Modern, Aman, &amp; Terintegrasi.
           </div>
         </div>
       </div>
 
       <div class="login-right-panel">
         <img id="loginSchoolLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo Sekolah" class="login-logo">
-        <div id="loginSchoolName" class="login-title">SMA PGRI BANTARGADUNG</div>
+        <div id="loginSchoolName" class="login-title">CBT SMAPGRIBA</div>
         <div id="loginSubtitle" class="login-subtitle">Sistem Ujian Berbasis Komputer Terintegrasi</div>
 
         <form id="loginForm" onsubmit="handleLoginSubmit(event)">
@@ -1081,7 +1081,7 @@
 
         <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
           Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
-          <div style="margin-top:6px; font-weight:700; color:var(--primary);">CBT Pro SMAPGRIBA &bull; Mode Supabase + GitHub Pages</div>
+          <div style="margin-top:6px; font-weight:700; color:var(--primary);">CBT PRO SMAPGRIBA &bull; Mode Supabase + GitHub Pages</div>
         </div>
       </div>
     </div>
@@ -1161,7 +1161,7 @@
 
       <div class="sidebar-footer">
         <div class="sidebar-version-box">
-          <i class="fa-solid fa-code-branch"></i> <strong>CBT Pro SMAPGRIBA</strong> &bull; Supabase Cloud
+          <i class="fa-solid fa-code-branch"></i> <strong>CBT SMAPGRIBA</strong> &bull; Supabase Cloud
         </div>
         <button class="btn btn-danger btn-block" onclick="handleLogout()">
           <i class="fa-solid fa-power-off"></i> Keluar Sesi
@@ -2316,7 +2316,7 @@
         <img id="studentTopLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo" style="width:38px; height:38px; border-radius:8px; background:#fff; padding:3px;">
         <div>
           <div id="studentTopSchool" style="font-weight:800; font-size:15px;">CBT PRO SEKOLAH</div>
-          <div id="studentTopSub" style="font-size:11.5px; color:rgba(255,255,255,0.82);">Portal Peserta Ujian &bull; CBT Pro SMAPGRIBA</div>
+          <div id="studentTopSub" style="font-size:11.5px; color:rgba(255,255,255,0.82);">Portal Peserta Ujian &bull; CBT SMAPGRIBA</div>
         </div>
       </div>
       <div style="display:flex; align-items:center; gap:12px;">
@@ -2659,7 +2659,11 @@
         },
         body: new Blob([uint8Arr], { type: mimeType || 'image/png' })
       });
-      if (!resp.ok) throw new Error('Gagal mengunggah gambar ke Supabase Storage (cbt-assets).');
+      if (!resp.ok) {
+        let detail = '';
+        try { detail = (await resp.text()).substring(0, 160); } catch (e) {}
+        throw new Error('Gagal mengunggah gambar ke Supabase Storage (cbt-assets) [HTTP ' + resp.status + ']' + (detail ? ': ' + detail : '.'));
+      }
       return `${cfg.url}/storage/v1/object/public/${cfg.bucket}/${fname}`;
     }
 
@@ -2934,6 +2938,10 @@
             args[1].SCHOOL_LETTERHEAD_IMAGE = await uploadBase64ToSupabase(args[1].letterheadBase64, args[1].letterheadMimeType || 'image/png', 'school_kop_');
             delete args[1].letterheadBase64; delete args[1].letterheadMimeType;
           }
+          if (args[1].loginBannerBase64) {
+            args[1].LOGIN_BANNER_IMAGE = await uploadBase64ToSupabase(args[1].loginBannerBase64, args[1].loginBannerMimeType || 'image/png', 'login_banner_');
+            delete args[1].loginBannerBase64; delete args[1].loginBannerMimeType;
+          }
         }
         if (funcName === 'saveQuestionItem' && args[1]) {
           if (args[1].questionImageBase64) {
@@ -3002,7 +3010,7 @@
 
     function applySchoolBranding() {
       const s = STATE.settings || {};
-      const name = s.SCHOOL_NAME || 'SMP NEGERI UNGGULAN NUSANTARA';
+      const name = s.SCHOOL_NAME || 'SMA PGRI BANTARGADUNG';
       const logo = s.SCHOOL_LOGO || 'https://cdn-icons-png.flaticon.com/512/3135/3135755.png';
       const tp = 'TP ' + (s.ACADEMIC_YEAR || '2026/2027') + ' - ' + (s.SEMESTER || 'Ganjil');
 
@@ -3297,7 +3305,9 @@
       }
       const lbFileInput = document.getElementById('setLoginBannerFile');
       if (lbFileInput && lbFileInput.files && lbFileInput.files[0]) {
-        payload.LOGIN_BANNER_IMAGE = await uploadImageToSupabaseStorage(lbFileInput.files[0], 'login_banner_');
+        const lbData = await readFileAsBase64(lbFileInput.files[0]);
+        payload.loginBannerBase64 = lbData.base64;
+        payload.loginBannerMimeType = lbData.mimeType;
       }
       const lhFileInput = document.getElementById('setLetterheadFileInput');
       if (lhFileInput && lhFileInput.files && lhFileInput.files[0]) {
@@ -3310,7 +3320,9 @@
       if (res.success) {
         STATE.settings = res.settings;
         applySchoolBranding();
-        fileInput.value = '';
+        if (fileInput) fileInput.value = '';
+        if (lhFileInput) lhFileInput.value = '';
+        if (lbFileInput) lbFileInput.value = '';
         showToast(res.message, 'success');
       } else {
         showToast(res.message, 'error');
@@ -8037,7 +8049,7 @@
     }
 
   
-    /* ================= CBT PRO SMAPGRIBA CORE FUNCTIONS (GAS SAFE) ================= */
+    /* ================= CBT SMAPGRIBA CORE FUNCTIONS (GAS SAFE) ================= */
     const V60_THEMES = {
       blue:    { primary: '#2563eb', dark: '#1e3a8a', secondary: '#0284c7', light: '#eff6ff', darkLight: 'rgba(37, 99, 235, 0.22)' },
       emerald: { primary: '#059669', dark: '#065f46', secondary: '#10b981', light: '#ecfdf5', darkLight: 'rgba(5, 150, 105, 0.22)' },
@@ -8304,10 +8316,11 @@
         .sort((a, b) => String(a.ExamDate || '').localeCompare(String(b.ExamDate || '')) || String(a.StartTime || '').localeCompare(String(b.StartTime || '')));
       const includeSign = document.getElementById('printIncludePrincipalSign') ? document.getElementById('printIncludePrincipalSign').checked : true;
       const s = STATE.settings || {};
+      const cleanCity = (typeof getCleanSchoolCity === 'function' ? getCleanSchoolCity() : String(s.SCHOOL_CITY || '').split('||V51:')[0]).trim();
       const signHtml = includeSign ? `
-        <div style="display:flex; justify-content:flex-end; margin-top:32px; font-size:13px;">
+        <div style="display:flex; justify-content:flex-end; margin-top:32px; font-size:13px; page-break-inside:avoid;">
           <div style="text-align:center; min-width:220px;">
-            <div>${escapeHtml(s.SCHOOL_CITY || '')}${s.SCHOOL_CITY ? ', ' : ''}${new Date().toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' })}</div>
+            <div>${escapeHtml(cleanCity)}${cleanCity ? ', ' : ''}${new Date().toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' })}</div>
             <div>Kepala Sekolah,</div><div style="height:64px;"></div>
             <div style="font-weight:700; text-decoration:underline;">${escapeHtml(s.PRINCIPAL_NAME || '-')}</div>
             <div>NIP. ${escapeHtml(s.PRINCIPAL_NIP || '-')}</div>
@@ -8833,7 +8846,7 @@
     document.addEventListener('DOMContentLoaded', () => { applySavedThemeAndDarkMode(); });
 
   
-    /* ================= CBT PRO SMAPGRIBA TAMBAHAN: QR LOGIN, ZOOM SOAL, FILTER ADMIN, KOP KARTU ================= */
+    /* ================= CBT SMAPGRIBA TAMBAHAN: QR LOGIN, ZOOM SOAL, FILTER ADMIN, KOP KARTU ================= */
     const QR_GF_EXP = new Array(512);
     const QR_GF_LOG = new Array(256);
     (function initQrGf() {
