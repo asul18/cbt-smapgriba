@@ -3576,7 +3576,7 @@
       const c = STATE.master.classes.find(x => x.ClassID === classId) || {};
       const body = `
         <div class="form-group">
-          <label>Nama Kelas (Contoh: VII-A, X TKJ 1) *</label>
+          <label>Nama Kelas (Contoh: X-A, XI 1) *</label>
           <input type="text" id="mdlClsName" class="form-control" value="${escapeHtml(c.ClassName || '')}" required>
         </div>
         <div class="form-group">
@@ -3759,8 +3759,8 @@
 
     function downloadStudentExcelTemplate() {
       const sampleData = [
-        { NIS: '2026001', NISN: '0091234561', Nama: 'Ahmad Fauzan', Kelas: 'VII-A', Username: '2026001', Password: '2026001' },
-        { NIS: '2026002', NISN: '0091234562', Nama: 'Siti Rahmawati', Kelas: 'VII-A', Username: '2026002', Password: '2026002' },
+        { NIS: '2026001', NISN: '0091234561', Nama: 'Ahmad Fauzan', Kelas: 'X-A', Username: '2026001', Password: '2026001' },
+        { NIS: '2026002', NISN: '0091234562', Nama: 'Siti Rahmawati', Kelas: 'X-A', Username: '2026002', Password: '2026002' },
         { NIS: '2026003', NISN: '0091234563', Nama: 'Budi Santoso', Kelas: 'VII-B', Username: '2026003', Password: '2026003' }
       ];
       const ws = XLSX.utils.json_to_sheet(sampleData);
@@ -7206,8 +7206,8 @@
 
     function downloadClassExcelTemplate() {
       const ws = XLSX.utils.json_to_sheet([
-        { Nama_Kelas: 'VII-A', Tingkat: '7', Jurusan: '' },
-        { Nama_Kelas: 'X TKJ 1', Tingkat: '10', Jurusan: 'Teknik Komputer dan Jaringan' }
+        { Nama_Kelas: 'X-A', Tingkat: '10', Jurusan: '' },
+        { Nama_Kelas: 'XI 1', Tingkat: '11', Jurusan: 'Seuaikan' }
       ]);
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, ws, 'Template_Kelas');
