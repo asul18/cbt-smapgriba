@@ -3761,7 +3761,7 @@
       const sampleData = [
         { NIS: '2026001', NISN: '0091234561', Nama: 'Ahmad Fauzan', Kelas: 'X-A', Username: '2026001', Password: '2026001' },
         { NIS: '2026002', NISN: '0091234562', Nama: 'Siti Rahmawati', Kelas: 'X-A', Username: '2026002', Password: '2026002' },
-        { NIS: '2026003', NISN: '0091234563', Nama: 'Budi Santoso', Kelas: 'VII-B', Username: '2026003', Password: '2026003' }
+        { NIS: '2026003', NISN: '0091234563', Nama: 'Budi Santoso', Kelas: 'X-B', Username: '2026003', Password: '2026003' }
       ];
       const ws = XLSX.utils.json_to_sheet(sampleData);
       const wb = XLSX.utils.book_new();
@@ -7207,7 +7207,7 @@
     function downloadClassExcelTemplate() {
       const ws = XLSX.utils.json_to_sheet([
         { Nama_Kelas: 'X-A', Tingkat: '10', Jurusan: '' },
-        { Nama_Kelas: 'XI 1', Tingkat: '11', Jurusan: 'Seuaikan' }
+        { Nama_Kelas: 'XI 1', Tingkat: '11', Jurusan: 'Sesuaikan' }
       ]);
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, ws, 'Template_Kelas');
